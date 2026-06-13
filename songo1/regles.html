@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songo — Règles du jeu</title>
+  <link rel="stylesheet" href="regles.css">
+</head>
+<body>
+
+  <a href="index.html" id="btn-retour">← Retour au jeu</a>
+
+  <header>
+    <h1>SONGO</h1>
+    <p class="sous-titre">Guide complet des règles</p>
+  </header>
+
+  <main>
+
+    <!-- ÉTAPE 1 : Le plateau -->
+    <section class="etape">
+      <div class="etape-texte">
+        <div class="etape-numero">01</div>
+        <h2>Le plateau de jeu</h2>
+        <p>Le Songo se joue sur un plateau de <strong>2 rangées de 7 trous</strong>, soit 14 trous au total.</p>
+        <ul>
+          <li>Chaque joueur possède la rangée de son côté</li>
+          <li>La partie commence avec <strong>5 pions par trou</strong></li>
+          <li>Cela fait <strong>70 pions au total</strong> sur le plateau</li>
+          <li>Rangée du bas = <strong>Joueur 1</strong> &nbsp;|&nbsp; Rangée du haut = <strong>Joueur 2</strong></li>
+        </ul>
+      </div>
+      <div class="etape-image">
+        <!-- SVG : plateau vide avec 5 pions partout -->
+        <svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" class="svg-plateau">
+          <rect width="560" height="160" rx="16" fill="#5c3010" stroke="#a34d0a" stroke-width="4"/>
+          <!-- Rangée J2 (haut) : trous 13→7 -->
+          <g id="j2">
+            <circle cx="40"  cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="120" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="200" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="280" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="360" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="440" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="520" cy="48" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          </g>
+          <!-- Rangée J1 (bas) : trous 0→6 -->
+          <g id="j1">
+            <circle cx="40"  cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="120" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="200" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="280" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="360" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="440" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+            <circle cx="520" cy="112" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          </g>
+          <!-- Nombres (5 pions) J2 -->
+          <text x="40"  y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="280" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="360" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="440" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="520" y="53" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <!-- Nombres (5 pions) J1 -->
+          <text x="40"  y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="280" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="360" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="440" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <text x="520" y="117" text-anchor="middle" fill="#e8c888" font-size="16" font-weight="bold" font-family="Georgia">5</text>
+          <!-- Labels -->
+          <text x="8" y="14" fill="#f5ebe4" font-size="9" font-family="Georgia">◂ JOUEUR 2</text>
+          <text x="390" y="154" fill="#f5ebe4" font-size="9" font-family="Georgia">JOUEUR 1 ▸</text>
+        </svg>
+        <span class="legende">Plateau initial : 14 trous, 5 pions chacun (70 pions au total)</span>
+      </div>
+    </section>
+
+    <div class="separateur-section"></div>
+
+    <!-- ÉTAPE 2 : Jouer un coup -->
+    <section class="etape inverse">
+      <div class="etape-texte">
+        <div class="etape-numero">02</div>
+        <h2>Jouer un coup</h2>
+        <p>À votre tour, choisissez un trou <strong>dans votre rangée</strong>. Vous prenez tous ses pions et les distribuez <strong>un par un</strong> dans le sens anti-horaire.</p>
+        <ul>
+          <li>Le joueur 1 clique sur un trou de sa rangée (bas)</li>
+          <li>Les pions partent vers la droite puis remontent chez l'adversaire</li>
+          <li>Si tour complet du plateau : on <strong>saute le trou de départ</strong></li>
+          <li>Le trou choisi est mis en surbrillance <strong>dorée</strong></li>
+        </ul>
+      </div>
+      <div class="etape-image">
+        <!-- SVG : J1 choisit T3 (index 2), distribue ses 5 pions -->
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" class="svg-plateau">
+          <rect width="560" height="200" rx="16" fill="#5c3010" stroke="#a34d0a" stroke-width="4"/>
+          <!-- Rangée J2 -->
+          <circle cx="40"  cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="120" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="200" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="280" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="360" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="440" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="520" cy="56" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- Rangée J1 : T3 (index 2) en surbrillance dorée = vide après coup, T4-T7 reçoivent +1 -->
+          <circle cx="40"  cy="144" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="120" cy="144" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- T3 choisi = vide, bordure dorée -->
+          <circle cx="200" cy="144" r="28" fill="#3a1a00" stroke="#c8860a" stroke-width="3"/>
+          <!-- T4, T5, T6, T7 reçoivent +1 pion -->
+          <circle cx="280" cy="144" r="28" fill="#2a0e00" stroke="#4a8a3a" stroke-width="2"/>
+          <circle cx="360" cy="144" r="28" fill="#2a0e00" stroke="#4a8a3a" stroke-width="2"/>
+          <circle cx="440" cy="144" r="28" fill="#2a0e00" stroke="#4a8a3a" stroke-width="2"/>
+          <circle cx="520" cy="144" r="28" fill="#2a0e00" stroke="#4a8a3a" stroke-width="2"/>
+          <!-- Valeurs J2 -->
+          <text x="40"  y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="280" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="360" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="440" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="520" y="61" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <!-- Valeurs J1 -->
+          <text x="40"  y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="149" text-anchor="middle" fill="#c8860a" font-size="13" font-weight="bold" font-family="Georgia">0</text>
+          <text x="280" y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">6</text>
+          <text x="360" y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">6</text>
+          <text x="440" y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">6</text>
+          <text x="520" y="149" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">6</text>
+          <!-- Flèche de distribution -->
+          <path d="M 200 172 Q 360 195 520 172" stroke="#c8860a" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#fleche)"/>
+          <defs>
+            <marker id="fleche" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#c8860a"/>
+            </marker>
+          </defs>
+          <!-- Labels -->
+          <text x="8"  y="18" fill="#f5ebe4" font-size="9" font-family="Georgia">◂ JOUEUR 2</text>
+          <text x="390" y="192" fill="#f5ebe4" font-size="9" font-family="Georgia">JOUEUR 1 ▸</text>
+          <text x="170" y="185" fill="#c8860a" font-size="9" font-family="Georgia">T3 choisi</text>
+        </svg>
+        <span class="legende">J1 choisit T3 (5 pions) → distribués dans T4, T5, T6, T7</span>
+      </div>
+    </section>
+
+    <div class="separateur-section"></div>
+
+    <!-- ÉTAPE 3 : Capturer -->
+    <section class="etape">
+      <div class="etape-texte">
+        <div class="etape-numero">03</div>
+        <h2>Capturer des pions</h2>
+        <p>Après distribution, si le <strong>dernier pion</strong> atterrit chez l'adversaire dans un trou contenant <strong>2, 3 ou 4 pions</strong> → vous capturez tout.</p>
+        <ul>
+          <li>Le trou capturé est vidé, ses pions vont dans votre score</li>
+          <li><strong>Cascade :</strong> le trou précédent chez l'adversaire est aussi vérifié</li>
+          <li>S'il contient 2, 3 ou 4 pions → capturé aussi, et on continue</li>
+          <li>La cascade s'arrête dès qu'un trou ne remplit pas la condition</li>
+        </ul>
+      </div>
+      <div class="etape-image">
+        <!-- SVG : dernier pion tombe sur T11 (J2) qui a 3 pions → capture, T10 a 2 pions → cascade -->
+        <svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" class="svg-plateau">
+          <rect width="560" height="180" rx="16" fill="#5c3010" stroke="#a34d0a" stroke-width="4"/>
+          <!-- Rangée J2 : T8(7)=5, T9(8)=5, T10(9)=2(cascade), T11(10)=3(capture), T12(11)=5, T13(12)=5, T14(13)=5 -->
+          <circle cx="40"  cy="52" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="120" cy="52" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- T10 cascade -->
+          <circle cx="200" cy="52" r="28" fill="#3a1000" stroke="#c04020" stroke-width="3"/>
+          <!-- T11 capture (dernier pion) -->
+          <circle cx="280" cy="52" r="28" fill="#3a1000" stroke="#c04020" stroke-width="3"/>
+          <circle cx="360" cy="52" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="440" cy="52" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="520" cy="52" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- Rangée J1 -->
+          <circle cx="40"  cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="120" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="200" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="280" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="360" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="440" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="520" cy="128" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- Valeurs J2 -->
+          <text x="40"  y="57" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="57" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="57" text-anchor="middle" fill="#ff6040" font-size="15" font-weight="bold" font-family="Georgia">2</text>
+          <text x="280" y="57" text-anchor="middle" fill="#ff6040" font-size="15" font-weight="bold" font-family="Georgia">3</text>
+          <text x="360" y="57" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="440" y="57" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="520" y="57" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <!-- Valeurs J1 -->
+          <text x="40"  y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="120" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="200" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="280" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="360" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="440" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <text x="520" y="133" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">5</text>
+          <!-- Labels capture -->
+          <text x="248" y="20" fill="#ff6040" font-size="9" font-family="Georgia">★ Capture !</text>
+          <text x="162" y="20" fill="#ff8060" font-size="9" font-family="Georgia">↩ Cascade</text>
+          <!-- Flèche cascade -->
+          <path d="M 280 24 L 200 24" stroke="#ff6040" stroke-width="1.5" fill="none" marker-end="url(#fleche2)"/>
+          <defs>
+            <marker id="fleche2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#ff6040"/>
+            </marker>
+          </defs>
+          <text x="8" y="16" fill="#f5ebe4" font-size="9" font-family="Georgia">◂ JOUEUR 2</text>
+          <text x="390" y="172" fill="#f5ebe4" font-size="9" font-family="Georgia">JOUEUR 1 ▸</text>
+        </svg>
+        <span class="legende">Le dernier pion tombe sur 3 pions adverses → capture + cascade sur les 2 pions</span>
+      </div>
+    </section>
+
+    <div class="separateur-section"></div>
+
+    <!-- ÉTAPE 4 : Victoire -->
+    <section class="etape inverse">
+      <div class="etape-texte">
+        <div class="etape-numero">04</div>
+        <h2>Conditions de victoire</h2>
+        <p>La partie se termine dès que <strong>le camp d'un joueur est complètement vide</strong>.</p>
+        <ul>
+          <li>On compte les pions capturés par chaque joueur</li>
+          <li>Il faut avoir capturé <strong>plus de 35 pions</strong> pour gagner</li>
+          <li>Le joueur avec le <strong>plus de pions</strong> remporte la partie</li>
+          <li>Égalité à 35 chacun = <strong>match nul</strong></li>
+        </ul>
+      </div>
+      <div class="etape-image">
+        <!-- SVG : camp J1 vide, J2 encore plein -->
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" class="svg-plateau">
+          <rect width="560" height="200" rx="16" fill="#5c3010" stroke="#a34d0a" stroke-width="4"/>
+          <!-- Rangée J2 : encore des pions -->
+          <circle cx="40"  cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="120" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="200" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="280" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="360" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="440" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <circle cx="520" cy="60" r="28" fill="#2a0e00" stroke="#3a1c05" stroke-width="2"/>
+          <!-- Rangée J1 : tous vides -->
+          <circle cx="40"  cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="120" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="200" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="280" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="360" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="440" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <circle cx="520" cy="136" r="28" fill="#1a0a00" stroke="#2a1005" stroke-width="2" opacity="0.5"/>
+          <!-- Valeurs J2 -->
+          <text x="40"  y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">4</text>
+          <text x="120" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">3</text>
+          <text x="200" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">2</text>
+          <text x="280" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">6</text>
+          <text x="360" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">1</text>
+          <text x="440" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">3</text>
+          <text x="520" y="65" text-anchor="middle" fill="#e8c888" font-size="15" font-weight="bold" font-family="Georgia">2</text>
+          <!-- Valeurs J1 : tous 0 -->
+          <text x="40"  y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="120" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="200" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="280" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="360" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="440" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <text x="520" y="141" text-anchor="middle" fill="#5a3a1a" font-size="15" font-weight="bold" font-family="Georgia">0</text>
+          <!-- Score banner -->
+          <rect x="140" y="162" width="280" height="28" rx="8" fill="#1a0a00" stroke="#c8860a" stroke-width="1.5"/>
+          <text x="280" y="181" text-anchor="middle" fill="#c8860a" font-size="12" font-family="Georgia">J1 : 42 pions  ●  J2 : 28 pions  →  J1 GAGNE !</text>
+          <text x="8"  y="18" fill="#f5ebe4" font-size="9" font-family="Georgia">◂ JOUEUR 2</text>
+          <text x="275" y="152" fill="#5a3a1a" font-size="9" font-family="Georgia">Camp vide — partie terminée</text>
+        </svg>
+        <span class="legende">Le camp du Joueur 1 est vide → fin de partie, on compte les captures</span>
+      </div>
+    </section>
+
+    <div class="zone-jouer">
+      <a href="index.html" class="btn-jouer">▶ Commencer à jouer</a>
+    </div>
+
+  </main>
+</body>
+</html>

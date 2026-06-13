@@ -1,0 +1,124 @@
+/* 
+   SONGO - regles.css
+ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0c0c0c;
+  font-family: Georgia, serif;
+  color: #d4b880;
+  min-height: 100vh;
+  padding: 20px 20px 60px;
+}
+
+#btn-retour {
+  position: fixed; top: 16px; left: 20px;
+  background: #5a3a10; color: #e49c17;
+  border: 2px solid #888582; border-radius: 8px;
+  padding: 8px 18px; font-size: 0.85rem;
+  font-family: Georgia, serif; text-decoration: none;
+  letter-spacing: 1px; z-index: 100;
+  transition: background 0.2s, transform 0.15s;
+}
+#btn-retour:hover { background: #3a1c05; transform: translateY(-1px); }
+
+header {
+  text-align: center;
+  padding: 60px 0 40px;
+  border-bottom: 5px solid #3a1c05;
+  margin-bottom: 60px;
+}
+header h1 { font-size: 4rem; color: #e4e4da; letter-spacing: 14px; text-shadow: 1px 1px #000; margin-bottom: 8px; }
+.sous-titre { font-size: 2.7rem; color: #a07050; font-style: italic; letter-spacing: 3px; }
+
+main { max-width: 1000px; margin: 0 auto; }
+
+/* ---- SECTION ÉTAPE ---- */
+.etape {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.etape.inverse { flex-direction: row-reverse; } /* pour  ligne inverse soit droie a gauche */
+
+/* ---- TEXTE ---- */
+.etape-texte { flex: 1; }
+
+.etape-numero {
+  font-size: 4.5rem; font-weight: bold;
+  color: #b69786; line-height: 1;
+  margin-bottom: 4px; letter-spacing: -2px;
+}
+.etape-texte h2 {
+  font-size: 1.8rem; color: #c8860a;
+  margin-bottom: 14px; letter-spacing: 1px;
+  border-left: 4px solid #c8860a; padding-left: 12px;
+}
+.etape-texte p { font-size: 0.95rem; color: #d4b880; line-height: 1.7; margin-bottom: 14px; }
+.etape-texte p strong { color: #f0d080; }
+
+.etape-texte ul { list-style: none; padding: 0; }
+.etape-texte ul li {
+  font-size: 0.9rem; color: #b89860;
+  padding: 5px 0 5px 18px; position: relative;
+  line-height: 1.5; border-bottom: 1px solid #1a0e04;
+}
+.etape-texte ul li:last-child { border-bottom: none; }
+.etape-texte ul li::before { content: "›"; position: absolute; left: 0; color: #c8860a; font-size: 1.1rem; font-weight: bold; }
+.etape-texte ul li strong { color: #f0d080; }
+
+/* ---- IMAGE SVG ---- */
+.etape-image {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.svg-plateau {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  border: 3px solid #3a1c05;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  display: block;
+}
+
+.legende {
+  font-size: 1rem; color: #966922;
+  font-style: italic; text-align: center;
+}
+
+/* ---- SÉPARATEUR ---- */
+.separateur-section {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #3a1c05, transparent);
+  margin: 56px 0;
+}
+
+/* ---- BOUTON JOUER ---- */
+.zone-jouer { text-align: center; margin-top: 60px; padding-top: 40px; border-top: 2px solid #3a1c05; }
+.btn-jouer {
+  display: inline-block; background: #4a8a3a; color: #fff;
+  text-decoration: none; padding: 16px 48px; font-size: 1.1rem;
+  border-radius: 10px; letter-spacing: 2px; font-family: Georgia, serif;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+.btn-jouer:hover { background: #5aaa4a; transform: translateY(-2px); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .etape, .etape.inverse { flex-direction: column; gap: 24px; }
+  header h1 { font-size: 2.5rem; letter-spacing: 8px; }
+  .sous-titre { font-size: 0.9rem; }
+  .etape-texte h2 { font-size: 1.4rem; }
+  .etape-numero { font-size: 3rem; }
+  .separateur-section { margin: 36px 0; }
+}
+@media (max-width: 480px) {
+  body { padding: 10px 10px 40px; }
+  header { padding: 56px 0 20px; margin-bottom: 32px; }
+  header h1 { font-size: 1.8rem; letter-spacing: 5px; }
+}

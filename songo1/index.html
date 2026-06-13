@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BOUTON QUITTER (haut droite) -->
+  <button id="btn-quitter" onclick="confirmerQuitter()">✕ Quitter</button>
+
+  <!-- BOUTON RÈGLES (haut gauche) -->
+  <a href="regles.html" id="btn-regles"> Règles</a>
+
+  <!-- TITRE -->
+  <h1>SONGO <span>Jeu de stratégie traditionnel</span></h1>
+
+  <!-- SCORES -->
+  <div id="scores">
+    <div class="score-joueur" id="bloc-j2">
+      <div class="nom">Joueur 2</div>
+      <div class="nombre" id="pts-j2">0</div>
+      <div class="label">pions capturés</div>
+    </div>
+    <div class="score-joueur" id="bloc-j1">
+      <div class="nom">Joueur 1</div>
+      <div class="nombre" id="pts-j1">0</div>
+      <div class="label">pions capturés</div>
+    </div>
+  </div>
+
+  <!-- MESSAGE DE STATUT -->
+  <div id="statut">Joueur 1 — choisissez un trou dans votre rangée (bas).</div>
+
+  <!-- PLATEAU -->
+  <div id="plateau-wrapper">
+    <div id="plateau">
+      <div class="etiquette gauche">◂ Joueur 2 (haut)</div>
+      <div class="rangee" id="rangee-j2"></div>
+      <div class="separateur"></div>
+      <div class="rangee" id="rangee-j1"></div>
+      <div class="etiquette droite">Joueur 1 (bas) ▸</div>
+    </div>
+    <button id="btn-rejouer" onclick="nouvellePartie()">↺ Nouvelle partie</button>
+  </div>
+
+  <!-- MODALE FIN DE PARTIE -->
+  <div id="overlay">
+    <div id="modale">
+      <div class="icone" id="icone">🏆</div>
+      <h2 id="titre-fin">Fin de partie</h2>
+      <p id="texte-fin"></p>
+      <div class="scores-finaux">
+        <div class="score-final">
+          <div class="val" id="fin-j1">0</div>
+          <div class="lbl">Joueur 1</div>
+        </div>
+        <div class="score-final">
+          <div class="val" id="fin-j2">0</div>
+          <div class="lbl">Joueur 2</div>
+        </div>
+      </div>
+      <button id="btn-rejouer" onclick="fermerModale(); nouvellePartie();">↺ Rejouer</button>
+    </div>
+  </div>
+
+  <!-- MODALE CONFIRMATION QUITTER -->
+  <div id="overlay-quitter">
+    <div id="modale-quitter">
+      <div class="icone">👋</div>
+      <h2>Quitter le jeu ?</h2>
+      <p>La partie en cours sera perdue.</p>
+      <div class="btns-quitter">
+        <button class="btn-non" onclick="document.getElementById('overlay-quitter').style.display='none'">Annuler</button>
+        <button class="btn-oui" onclick="window.close(); window.location.href='about:blank';">Quitter</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

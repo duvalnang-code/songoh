@@ -1,0 +1,255 @@
+/*
+   SONGO - style.css
+   Thème : bois africain artisanal
+ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0c0c0c;
+  font-family: Georgia, serif;
+  color: #7a7977;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ---- BOUTONS FIXES ---- */
+#btn-quitter {
+  position: fixed; top: 16px; right: 20px;
+  background: #6b0a0a; color: #f0d0d0;
+  border: 2px solid #a01010; border-radius: 8px;
+  padding: 8px 18px; font-size: 1rem;
+  font-family: Georgia, serif; cursor: pointer;
+  letter-spacing: 1px; z-index: 100;
+  transition: background 0.2s, transform 0.15s;
+}
+#btn-quitter:hover { background: #a01010; transform: translateY(-1px); }
+
+#btn-regles {
+  position: fixed; top: 16px; left: 20px;
+  background: #2c1a08; color: #ce8e18;
+  border: 2px solid #5a3a10; border-radius: 8px;
+  padding: 10px 18px; font-size: 1rem;
+  font-family: Georgia, serif; text-decoration: none;
+  letter-spacing: 1px; z-index: 100;
+  transition: background 0.2s, transform 0.15s;
+}
+#btn-regles:hover { background: #5a3a10;color: #ce8e18; transform: translateY(-1px); }
+
+/* ---- TITRE ---- */
+h1 {
+  text-align: center;
+  font-size: 5rem;
+  color: #e4e4da;
+  letter-spacing: 12px;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px rgb(10,10,10);
+  padding-top: 50px;
+}
+h1 span {
+  display: block;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: #a07050;
+  font-style: italic;
+  margin-top: -5px;
+}
+
+/* ---- SCORES ---- */
+#scores {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 25px 0;
+}
+.score-joueur {
+  text-align: center;
+  background: #eeebe8;
+  border: 2px solid #5a3a10;
+  border-radius: 10px;
+  padding: 14px 30px;
+  min-width: 150px;
+  transition: border 0.3s;
+}
+.score-joueur.actif { border: 5px solid #a56e07; }
+.score-joueur .nom    { font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; color: #47330f; margin-bottom: 6px; }
+.score-joueur .nombre { font-size: 2.4rem; font-weight: bold; color: #c8860a; line-height: 1; }
+.score-joueur .label  { font-size: 1rem; color: #291a03; margin-top: 3px; }
+
+/* ---- BARRE DE STATUT ---- */
+#statut {
+  text-align: center;
+  background: #3a1c05;
+  padding: 10px 18px;
+  margin: 0 auto 20px;
+  border: 2px solid #a34d0a;
+  max-width: 700px;
+  border-radius: 15px;
+  font-size: 0.95rem;
+  color: #e9e6e0;
+  min-height: 40px;
+}
+
+/* ---- PLATEAU ---- */
+#plateau-wrapper { width: 100%; }
+
+#plateau {
+  background: #5c3010;
+  border-radius: 20px;
+  padding: 30px 20px;
+  max-width: 1000px;        /* large pour que les trous aient de l'espace */
+  margin: 0 auto 20px;
+  border: 5px solid #a34d0a;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), inset 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.etiquette { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #f5ebe4; padding: 4px 6px; }
+.etiquette.gauche { text-align: left; }
+.etiquette.droite { text-align: right; }
+
+.rangee {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.separateur {
+  height: 8px;
+  background: #3a1c05;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+/* ---- TROU ---- */
+.trou {
+  flex: 1;
+  max-width: 100px;         /* plus grand */
+  aspect-ratio: 1;
+  background: #2a0e00;
+  border-radius: 50%;
+  border: 2px solid #3a1c05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: transform 0.15s, border-color 0.2s;
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
+  position: relative;
+}
+.trou .numero {
+  position: absolute; top: 6px;
+  font-size: 0.55rem; color: rgba(255,255,255,0.25); font-family: monospace;
+}
+.trou .pions {
+  font-size: 1.6rem; font-weight: bold; color: #e8c888; line-height: 1;
+}
+.trou .points {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 3px; max-width: 50px; margin-top: 4px;
+}
+.point { width: 7px; height: 7px; border-radius: 50%; }
+.point.j1 { background: #4a8a3a; }
+.point.j2 { background: #c8860a; }
+
+.trou.jouable {
+  cursor: pointer; border-color: #c8860a; background: #3a1a00;
+  box-shadow: 0 0 12px rgba(200,134,10,0.5), inset 0 4px 12px rgba(0,0,0,0.4);
+}
+.trou.jouable:hover { transform: scale(1.1); border-color: #f0a820; }
+.trou.dernier       { border-color: #4a8a3a; }
+.trou.capture       { border-color: #c04020; animation: flash 0.4s ease; }
+
+@keyframes flash {
+  0%   { background: rgba(200,64,32,0.5); }
+  100% { background: #2a0e00; }
+}
+
+/* ---- BOUTON NOUVELLE PARTIE ---- */
+#btn-rejouer {
+  display: block; margin: 0 auto;
+  background: #4a8a3a; color: #fff; border: none;
+  padding: 12px 36px; font-size: 1rem; border-radius: 8px;
+  cursor: pointer; letter-spacing: 1px; font-family: Georgia, serif;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+#btn-rejouer:hover { background: #5aaa4a; transform: translateY(-2px); }
+
+/* ---- MODALES ---- */
+#overlay, #overlay-quitter {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+  display: none; align-items: center; justify-content: center; z-index: 50;
+}
+#overlay-quitter { z-index: 200; }
+
+#modale, #modale-quitter {
+  background: #2c1a08; border: 3px solid #c8860a;
+  border-radius: 16px; padding: 2.5rem 2rem;
+  text-align: center; max-width: 320px; width: 90%;
+}
+#modale-quitter { background: #1a0808; border-color: #a01010; }
+
+#modale .icone, #modale-quitter .icone { font-size: 3rem; margin-bottom: 10px; }
+#modale h2     { font-size: 1.6rem; color: #c8860a; margin-bottom: 8px; }
+#modale p      { color: #d4b880; margin-bottom: 20px; font-size: 0.9rem; }
+#modale-quitter h2 { font-size: 1.4rem; color: #f0d0d0; margin-bottom: 8px; }
+#modale-quitter p  { color: #a08080; font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+.scores-finaux { display: flex; justify-content: center; gap: 30px; margin-bottom: 24px; }
+.score-final { text-align: center; }
+.score-final .val { font-size: 2rem; font-weight: bold; color: #c8860a; }
+.score-final .lbl { font-size: 0.7rem; color: #a07840; letter-spacing: 1px; }
+
+.btns-quitter { display: flex; gap: 12px; justify-content: center; }
+.btn-non {
+  background: transparent; border: 2px solid #5a3a3a; color: #d4b880;
+  padding: 9px 22px; border-radius: 8px; font-family: Georgia, serif;
+  font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+}
+.btn-non:hover { background: rgba(255,255,255,0.05); }
+.btn-oui {
+  background: #a01010; border: none; color: #fff;
+  padding: 9px 22px; border-radius: 8px; font-family: Georgia, serif;
+  font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+}
+.btn-oui:hover { background: #c01818; }
+
+/* 
+   RESPONSIVE
+    */
+@media (max-width: 768px) {
+  h1 { font-size: 2.5rem; letter-spacing: 6px; padding-top: 56px; }
+  h1 span { font-size: 1.2rem; }
+  #scores { gap: 16px; }
+  .score-joueur { padding: 10px 16px; min-width: 120px; }
+  .score-joueur .nom    { font-size: 1.1rem; }
+  .score-joueur .nombre { font-size: 1.8rem; }
+  .score-joueur .label  { font-size: 0.8rem; }
+  #plateau { padding: 16px 10px; }
+  .trou { max-width: 70px; }
+  .trou .pions { font-size: 1.2rem; }
+  .point { width: 5px; height: 5px; }
+  #btn-quitter, #btn-regles { top: 10px; padding: 6px 12px; font-size: 0.75rem; }
+  #btn-quitter { right: 10px; }
+  #btn-regles  { left: 10px; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 10px; }
+  h1 { font-size: 1.8rem; letter-spacing: 4px; padding-top: 52px; }
+  h1 span { font-size: 0.9rem; }
+  #scores { gap: 10px; }
+  .score-joueur { padding: 8px 10px; min-width: 100px; }
+  .score-joueur .nom    { font-size: 0.9rem; }
+  .score-joueur .nombre { font-size: 1.5rem; }
+  .score-joueur .label  { font-size: 0.7rem; }
+  #statut { font-size: 0.8rem; padding: 8px 12px; }
+  .trou { max-width: 44px; }
+  .trou .pions { font-size: 1rem; }
+  .point { width: 4px; height: 4px; }
+  .rangee { gap: 5px; }
+  #plateau { padding: 12px 8px; }
+  #btn-rejouer { padding: 10px 24px; font-size: 0.9rem; }
+}
